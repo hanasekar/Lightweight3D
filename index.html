@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lightweight3D</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">L</span> Lightweight3D <span class="version">V1.0</span></div>
+    <nav class="menus">
+      <button data-action="new">File</button>
+      <button data-action="undo">Edit</button>
+      <button data-action="focus">View</button>
+      <button id="addMenuButton">Add</button>
+      <button data-action="delete">Object</button>
+      <button data-action="about">Help</button>
+    </nav>
+    <div class="top-actions">
+      <button class="subtle" data-action="open">Open</button>
+      <button class="primary" data-action="save">Save Project</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="toolbar">
+      <div class="panel-heading">TOOLS</div>
+      <button class="tool active" data-tool="select" title="Select (Q)">↖<span>Select</span></button>
+      <button class="tool" data-tool="move" title="Move (G)">✥<span>Move</span></button>
+      <button class="tool" data-tool="rotate" title="Rotate (R)">⟳<span>Rotate</span></button>
+      <button class="tool" data-tool="scale" title="Scale (S)">⤢<span>Scale</span></button>
+      <div class="toolbar-separator"></div>
+      <button class="tool" id="addCube" title="Add cube">＋<span>Add</span></button>
+    </aside>
+
+    <section class="viewport-column">
+      <div class="viewport-toolbar">
+        <div class="view-label"><span class="green-dot"></span> 3D VIEWPORT</div>
+        <div class="viewport-actions">
+          <button data-action="focus">Frame Selected</button>
+          <button id="wireframeButton">Wireframe</button>
+          <button id="resetView">Reset View</button>
+        </div>
+      </div>
+      <div id="viewport">
+        <div class="viewport-hint">Orbit: left drag &nbsp; Pan: right drag &nbsp; Zoom: scroll</div>
+        <div id="axis-label">PERSPECTIVE</div>
+      </div>
+      <footer class="statusbar">
+        <span id="statusText">Ready · Select an object to begin</span>
+        <span>Lightweight3D · V1.0</span>
+      </footer>
+    </section>
+
+    <aside class="right-panel">
+      <section class="panel outliner-panel">
+        <div class="panel-heading">SCENE OUTLINER <span id="objectCount">0 objects</span></div>
+        <div id="outliner" class="outliner"></div>
+      </section>
+      <section class="panel properties-panel">
+        <div class="panel-heading">OBJECT PROPERTIES</div>
+        <div id="emptyProperties" class="empty-state">Select an object to edit its properties.</div>
+        <div id="properties" class="properties hidden">
+          <label class="field-label">Object Name<input id="objectName" type="text"></label>
+          <div class="property-section">
+            <div class="section-title">LOCATION</div>
+            <div class="xyz-row"><label>X<input id="locX" type="number" step="0.1"></label><label>Y<input id="locY" type="number" step="0.1"></label><label>Z<input id="locZ" type="number" step="0.1"></label></div>
+          </div>
+          <div class="property-section">
+            <div class="section-title">ROTATION (DEGREES)</div>
+            <div class="xyz-row"><label>X<input id="rotX" type="number" step="1"></label><label>Y<input id="rotY" type="number" step="1"></label><label>Z<input id="rotZ" type="number" step="1"></label></div>
+          </div>
+          <div class="property-section">
+            <div class="section-title">SCALE</div>
+            <div class="xyz-row"><label>X<input id="scaleX" type="number" step="0.1"></label><label>Y<input id="scaleY" type="number" step="0.1"></label><label>Z<input id="scaleZ" type="number" step="0.1"></label></div>
+          </div>
+          <div class="property-section">
+            <div class="section-title">DISPLAY</div>
+            <label class="field-label">Object Color<input id="objectColor" type="color" value="#8b9db7"></label>
+            <label class="check-row"><input id="objectVisible" type="checkbox" checked> Visible in viewport</label>
+          </div>
+        </div>
+      </section>
+      <section class="panel add-panel">
+        <div class="panel-heading">ADD PRIMITIVE</div>
+        <div class="primitive-grid">
+          <button data-primitive="Box">Cube</button><button data-primitive="Sphere">Sphere</button>
+          <button data-primitive="Cylinder">Cylinder</button><button data-primitive="Cone">Cone</button>
+          <button data-primitive="Plane">Plane</button><button data-primitive="Torus">Torus</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./src/renderer.js"></script>
+</body>
+</html>
